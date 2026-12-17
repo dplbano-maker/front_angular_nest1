@@ -1,19 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
 import { PerfilComponent } from './componets/perfil/perfil.component';
-import { ClienteComponent } from './componets/cliente/cliente.component';
-import { ProductoComponent } from './inventario/components/producto/producto.component';
 import { CategoriaComponent } from './inventario/components/categoria/categoria.component';
+import { LayoutComponent } from './layout/layout.component';
 
 const routes: Routes = [
-  { path: 'perfil', component: PerfilComponent },
-  { path: 'cliente', component: ClienteComponent },
-  { path: 'producto', component: ProductoComponent },
-  { path: 'categoria', component: CategoriaComponent },
   {
-    path: 'pedido',
-    loadChildren: () => import('./pedido/pedido.module').then(m => m.PedidoModule)
+    path: "",
+    component: LayoutComponent,
+    children: [
+      {
+        path: "perfil",
+        component: PerfilComponent
+      },
+      {
+        path: "categoria",
+        component: CategoriaComponent
+      }
+    ]
   }
 ];
 
